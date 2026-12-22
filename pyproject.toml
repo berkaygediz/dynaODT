@@ -1,0 +1,44 @@
+[project]
+name = "dynaodt"
+dynamic = ["version"]
+description = "ODT to HTML converter: inline CSS from styles.xml, headings, lists, tables, base64-embedded images."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Berkay Gediz" }]
+keywords = ["odt", "html", "converter", "opendocument"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+
+[project.urls]
+Homepage = "https://github.com/berkaygediz/dynaODT"
+Repository = "https://github.com/berkaygediz/dynaODT"
+Issues = "https://github.com/berkaygediz/dynaODT/issues"
+Changelog = "https://github.com/berkaygediz/dynaODT/releases"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dynaodt"]
+
+[tool.hatch.version]
+path = "src/dynaodt/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/README.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
