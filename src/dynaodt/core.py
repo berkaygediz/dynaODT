@@ -73,9 +73,7 @@ class dynaODT:
                 for font_node in xml_tree.findall(
                     ".//style:font-face", self.namespaces
                 ):
-                    font_name = font_node.get(
-                        self.get_full_xml_tag("style", "name")
-                    )
+                    font_name = font_node.get(self.get_full_xml_tag("style", "name"))
                     font_family = font_node.get(
                         self.get_full_xml_tag("svg", "font-family")
                     )
@@ -117,9 +115,7 @@ class dynaODT:
                                 self.default_styles["text"]["font-size"] = font_size
 
                 for style_node in xml_tree.findall(".//style:style", self.namespaces):
-                    style_name = style_node.get(
-                        self.get_full_xml_tag("style", "name")
-                    )
+                    style_name = style_node.get(self.get_full_xml_tag("style", "name"))
                     if not style_name:
                         continue
 
@@ -137,9 +133,7 @@ class dynaODT:
                 for list_style in xml_tree.findall(
                     ".//text:list-style", self.namespaces
                 ):
-                    list_name = list_style.get(
-                        self.get_full_xml_tag("style", "name")
-                    )
+                    list_name = list_style.get(self.get_full_xml_tag("style", "name"))
                     if not list_name:
                         continue
 
@@ -562,6 +556,3 @@ class dynaODT:
                 parts.append(child.tail)
 
         return "".join(parts)
-
-
-# Usage:
